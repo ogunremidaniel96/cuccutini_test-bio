@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cuccutini’s Test on Transport System</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1b1f24;--muted:#5d6670;--line:#dde1e6;--accent:#0f766e;--accent-t:#fff;--good:#157f3b;--bad:#b42318;--warn:#b45309;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171a;--card:#1d2226;--text:#eceff2;--muted:#9aa4ae;--line:#323a41;--accent:#2dd4bf;--accent-t:#06201c;--good:#4ade80;--bad:#f87171;--warn:#fbbf24;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14171a;--card:#1d2226;--text:#eceff2;--muted:#9aa4ae;--line:#323a41;--accent:#2dd4bf;--accent-t:#06201c;--good:#4ade80;--bad:#f87171;--warn:#fbbf24;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:8px 0 4px}
+.sub{color:var(--muted);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+input[type=text]{width:100%;padding:12px;font-size:1rem;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)}
+button{font:inherit;cursor:pointer;border-radius:10px;padding:12px 16px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+button.primary{background:var(--accent);color:var(--accent-t);border-color:var(--accent);font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:8px;justify-content:space-between;align-items:center}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;z-index:5}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.2rem}
+.timer.low{color:var(--bad)}
+.prog{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;background:var(--accent)}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px}
+.opt.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.opt.ok{border-color:var(--good);box-shadow:0 0 0 2px var(--good) inset}
+.opt.no{border-color:var(--bad);box-shadow:0 0 0 2px var(--bad) inset}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.dots button{padding:6px 0;width:34px;font-size:.85rem}
+.dots button.done{background:var(--accent);color:var(--accent-t);border-color:var(--accent)}
+.dots button.cur{outline:2px solid var(--text)}
+.score{font-size:2.4rem;font-weight:800}
+.muted{color:var(--muted);font-size:.9rem}
+.note{color:var(--warn);font-size:.9rem}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+(function(){
+var TITLE="Cuccutini’s Test on Transport System";
+var MINUTES=10;
+var Q=[
+["Which component of blood carries oxygen from the lungs to the tissues in mammals?",["Platelets","Red blood cells","White blood cells","Plasma"],1],
+["The respiratory pigment found in red blood cells is",["Chlorophyll","Haemoglobin","Melanin","Carotene"],1],
+["Which tissue conducts water and mineral salts from the roots to the leaves?",["Phloem","Xylem","Cambium","Epidermis"],1],
+["Manufactured food such as sucrose is translocated in plants through the",["Xylem vessels","Root hairs","Phloem sieve tubes","Guard cells"],2],
+["The loss of water vapour from the aerial parts of a plant is called",["Guttation","Transpiration","Osmosis","Translocation"],1],
+["Water enters the root hair cells mainly by",["Active transport","Osmosis","Phagocytosis","Respiration"],1],
+["Blood vessels that carry blood away from the heart are the",["Veins","Capillaries","Arteries","Lymphatics"],2],
+["Oxygenated blood from the lungs returns to which chamber of the heart?",["Right atrium","Left ventricle","Right ventricle","Left atrium"],3],
+["The valve between the left atrium and the left ventricle is the",["Tricuspid valve","Bicuspid valve","Semilunar valve","Pulmonary valve"],1],
+["Which blood component is mainly responsible for blood clotting?",["Platelets","Erythrocytes","Lymphocytes","Plasma proteins only"],0],
+["Which blood group is regarded as the universal donor?",["A","B","AB","O"],3],
+["Which blood group is regarded as the universal recipient?",["O","AB","A","B"],1],
+["Which cells control the opening and closing of the stomata?",["Palisade cells","Subsidiary cells","Guard cells","Companion cells"],2],
+["Diffusion is the movement of molecules from a region of",["Low to high concentration, using energy","High to low concentration, without using energy","High to low concentration, using ATP","Low to high concentration, without energy"],1],
+["Active transport differs from diffusion because active transport",["Needs energy","Needs no energy","Occurs only in plants","Moves substances down a gradient"],0],
+["A plant cell placed in a hypertonic solution will undergo",["Turgidity","Haemolysis","Plasmolysis","Cytolysis"],2],
+["Fats absorbed in the small intestine are carried mainly by the",["Hepatic portal vein","Lacteals of the lymphatic system","Pulmonary artery","Renal vein"],1],
+["Capillaries are well suited for exchange of materials because their walls are",["Thick and muscular","Thin and one cell thick","Lined with valves","Elastic and wide"],1],
+["Which type of blood vessel contains valves to prevent backflow of blood?",["Arteries","Arterioles","Veins","Aorta"],2],
+["Which of the following will increase the rate of transpiration?",["High humidity","Low temperature","Closed stomata","Strong dry wind"],3]
+];
+var N=Q.length, LET="ABCD";
+var app=document.getElementById("app");
+var S={name:"",ans:new Array(N).fill(-1),i:0,end:0,tick:null,startedAt:0};
+var confirmed=false;
+
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function clear(){app.textContent=""}
+function fmt(s){s=Math.max(0,s);var m=Math.floor(s/60),r=s%60;return (m<10?"0":"")+m+":"+(r<10?"0":"")+r}
+
+function home(){
+ clear();
+ app.appendChild(el("h1","",TITLE));
+ app.appendChild(el("p","sub","Biology · JAMB O-level practice"));
+ var c=el("div","card");
+ c.appendChild(el("p","",N+" questions · "+MINUTES+" minutes. The test submits itself when the time is up."));
+ var lab=el("label","muted","Enter your full name to begin");lab.setAttribute("for","nm");
+ c.appendChild(lab);
+ var inp=el("input");inp.type="text";inp.id="nm";inp.maxLength=60;inp.autocomplete="name";inp.placeholder="e.g. Ada Okafor";
+ inp.style.marginTop="6px";c.appendChild(inp);
+ var err=el("p","note hide","Please enter your name first.");c.appendChild(err);
+ var b=el("button","primary","Start test");b.style.marginTop="12px";b.style.width="100%";
+ b.onclick=function(){var v=inp.value.trim();if(v.length<2){err.classList.remove("hide");return}
+  S.name=v;S.ans=new Array(N).fill(-1);S.i=0;S.startedAt=Date.now();S.end=Date.now()+MINUTES*60000;quiz();};
+ inp.onkeydown=function(e){if(e.key==="Enter")b.onclick()};
+ c.appendChild(b);app.appendChild(c);
+}
+
+function quiz(){
+ clear();
+ var bar=el("div","bar"),r=el("div","row");
+ r.appendChild(el("span","muted","Question "+(S.i+1)+" of "+N));
+ var t=el("span","timer","");t.id="tm";r.appendChild(t);bar.appendChild(r);
+ var p=el("div","prog"),pi=el("i");pi.style.width=((S.i+1)/N*100)+"%";p.appendChild(pi);bar.appendChild(p);
+ app.appendChild(bar);
+ var c=el("div","card");c.appendChild(el("p","",Q[S.i][0])).style.fontWeight="600";
+ Q[S.i][1].forEach(function(o,k){
+  var b=el("button","opt"+(S.ans[S.i]===k?" sel":""),LET[k]+".  "+o);
+  b.onclick=function(){S.ans[S.i]=k;quiz()};c.appendChild(b);
+ });
+ app.appendChild(c);
+ var nav=el("div","row");
+ var pv=el("button","","← Back");pv.disabled=S.i===0;pv.onclick=function(){S.i--;quiz()};
+ nav.appendChild(pv);
+ if(S.i<N-1){var nx=el("button","primary","Next →");nx.onclick=function(){S.i++;quiz()};nav.appendChild(nx)}
+ else{var sb=el("button","primary","Submit test");sb.onclick=function(){
+   var un=S.ans.filter(function(x){return x<0}).length;
+   if(un&&!confirmed){confirmed=true;sb.textContent=un+" unanswered. Tap again to submit";return}
+   finish(false)};nav.appendChild(sb)}
+ app.appendChild(nav);
+ var dots=el("div","dots");
+ for(var k=0;k<N;k++)(function(k){var d=el("button",(S.ans[k]>=0?"done ":"")+(k===S.i?"cur":""),String(k+1));d.onclick=function(){S.i=k;quiz()};dots.appendChild(d)})(k);
+ app.appendChild(dots);
+ clearInterval(S.tick);
+ function upd(){var left=Math.round((S.end-Date.now())/1000);var e=document.getElementById("tm");
+  if(e){e.textContent=fmt(left);e.className="timer"+(left<=60?" low":"")}
+  if(left<=0){clearInterval(S.tick);finish(true)}}
+ upd();S.tick=setInterval(upd,1000);
+}
+
+function finish(timeUp){
+ clearInterval(S.tick);confirmed=false;
+ var score=0;S.ans.forEach(function(a,k){if(a===Q[k][2])score++});
+ var used=Math.min(MINUTES*60,Math.round((Date.now()-S.startedAt)/1000));
+ clear();
+ app.appendChild(el("h1","",TITLE));
+ var c=el("div","card");
+ c.appendChild(el("p","muted",(timeUp?"Time is up. ":"")+S.name));
+ c.appendChild(el("div","score",score+" / "+N));
+ c.appendChild(el("p","muted",Math.round(score/N*100)+"% · time used "+fmt(used)));
+ c.appendChild(el("p","muted","Tap the green button below to send your score to the test owner on WhatsApp."));
+ var wa=el("a","","Send my result on WhatsApp");wa.href="https://wa.me/2349034581358?text="+encodeURIComponent(S.name+" scored "+score+"/"+N+" ("+Math.round(score/N*100)+"%) in "+fmt(used)+" on "+TITLE);wa.target="_blank";wa.rel="noopener";wa.style.cssText="display:block;text-align:center;text-decoration:none;margin-top:8px;padding:12px 16px;border-radius:10px;background:var(--accent);color:var(--accent-t);font-weight:600";c.appendChild(wa);
+ app.appendChild(c);
+ app.appendChild(el("h2","","Corrections"));
+ Q.forEach(function(q,k){
+  var cd=el("div","card");cd.appendChild(el("p","",(k+1)+". "+q[0])).style.fontWeight="600";
+  q[1].forEach(function(o,j){
+   var cls="opt"+(j===q[2]?" ok":(S.ans[k]===j?" no":""));
+   var b=el("div",cls,LET[j]+".  "+o);b.style.cursor="default";b.style.padding="8px 12px";b.style.margin="6px 0";b.style.border="1px solid var(--line)";b.style.borderRadius="10px";
+   cd.appendChild(b);
+  });
+  if(S.ans[k]<0)cd.appendChild(el("p","note","Not answered"));
+  app.appendChild(cd);
+ });
+}
+
+home();
+})();
+</script>
+</body>
+</html>
